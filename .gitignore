@@ -1,0 +1,9 @@
+target/
+/build/
+__pycache__/
+*.sqlite3
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.deps/

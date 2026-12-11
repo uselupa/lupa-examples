@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v4
+        with:
+          repository: lupa-dev/lupa-protocol
+          path: .deps/lupa-protocol
+      - name: Install lupa-protocol
+        run: mvn -B -q -f .deps/lupa-protocol/pom.xml install -DskipTests
+      - uses: actions/checkout@v4
+        with:
+          repository: lupa-dev/lupa-agent-java
+          path: .deps/lupa-agent-java
+      - name: Install lupa-agent-java
+        run: mvn -B -q -f .deps/lupa-agent-java/pom.xml install -DskipTests
+      - uses: actions/checkout@v4
+        with:
+          repository: lupa-dev/lupa-spring-boot-starter
+          path: .deps/lupa-spring-boot-starter
+      - name: Install lupa-spring-boot-starter
+        run: mvn -B -q -f .deps/lupa-spring-boot-starter/pom.xml install -DskipTests
+      - name: Plain Java examples compile
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          javac --release 17 -g -d "$RUNNER_TEMP/out" plain-demo/src/demo/*.java edge-cases/src/edge/*.java bench/src/bench/*.java
+      - name: Spring demo builds
+        run: mvn -B -q -f spring-demo/pom.xml package
+      - name: Python examples compile
+        run: python -m compileall -q python-demo fastapi-demo django-demo
