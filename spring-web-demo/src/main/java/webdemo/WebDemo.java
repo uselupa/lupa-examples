@@ -41,6 +41,13 @@ public class WebDemo {
     }
 
     /** Reads the items of an order one by one, the way an N+1 bug does. */
+    @GetMapping("/orders/{id}/shipping")
+    public Map<String, Object> shipping(@PathVariable int id, @org.springframework.beans.factory.annotation.Value("${server.port:8080}") int port) {
+        log.info("asking the carrier about order {}", id);
+        String answer = new org.springframework.web.client.RestTemplate().getForObject("http://127.0.0.1:" + port + "/orders/" + id + "?token=secret123", String.class);
+        return Map.of("order", id, "carrier", answer == null ? "none" : "answered");
+    }
+
     @GetMapping("/orders/{id}/items")
     public Map<String, Object> items(@PathVariable int id) {
         java.util.List<Integer> ids = jdbc.queryForList("select id from items where order_id = ?", Integer.class, id);
