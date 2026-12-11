@@ -25,7 +25,7 @@ Small programs to watch with Lupa: `plain-demo` (plain Java), `spring-demo` (Spr
 Check that everything builds:
 
     javac --release 17 -g -d /tmp/lupa-demo plain-demo/src/demo/*.java
-    cd spring-demo && mvn -B package    # needs lupa-spring-boot-starter 0.26.1 installed locally
+    cd spring-demo && mvn -B package    # needs lupa-spring-boot-starter 0.29.0 installed locally
 
 The end-to-end checks that run these against a real server live in [lupa](https://github.com/uselupa/lupa) (`scripts/`).
 
