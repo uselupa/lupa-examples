@@ -20,7 +20,7 @@
 
 ---
 
-Small programs to watch with Lupa: `plain-demo` (plain Java), `spring-demo` (Spring Boot 3.3 with the Lupa starter), `edge-cases` (hard-to-instrument Java methods), `bench` (what Lupa costs on a hot path), and `python-demo`, `fastapi-demo`, `django-demo` for Python.
+Small programs to watch with Lupa: `plain-demo` (plain Java), `spring-demo` (Spring Boot 3.3 with the Lupa starter), `edge-cases` (hard-to-instrument Java methods), `bench` (what Lupa costs on a hot path), and `kotlin-demo` for Kotlin, and `python-demo`, `fastapi-demo`, `django-demo` for Python.
 
 Check that everything builds:
 
