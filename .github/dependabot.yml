@@ -5,11 +5,17 @@ updates:
     schedule:
       interval: "weekly"
     labels: ["dependencies"]
+    ignore: # the demos stay on the Spring Boot line the Lupa starter is tested with
+      - dependency-name: "org.springframework.boot:*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "maven"
     directory: "/spring-web-demo"
     schedule:
       interval: "weekly"
     labels: ["dependencies"]
+    ignore: # the demos stay on the Spring Boot line the Lupa starter is tested with
+      - dependency-name: "org.springframework.boot:*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "pip"
     directory: "/django-demo"
     schedule:
