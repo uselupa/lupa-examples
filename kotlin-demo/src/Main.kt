@@ -45,10 +45,16 @@ fun main(args: Array<String>) {
             coupon = if (id % 6 == 0) " spring1O " else null,
         )
         try {
-            println("order $id total ${total(basket)}")
+            println("order $id total ${total(basket)} for ${receipt(basket)}")
         } catch (failure: IllegalArgumentException) {
             println("order $id failed: ${failure.message}")
         }
         Thread.sleep(300)
     }
 }
+
+fun receipt(basket: Basket): List<String> =
+    basket.items.map { item ->
+        val price = item.subtotal()
+        "${item.sku}: $price"
+    }
