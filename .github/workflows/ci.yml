@@ -46,4 +46,4 @@ jobs:
       - name: Spring demo builds
         run: mvn -B -q -f spring-demo/pom.xml package
       - name: Python examples compile
-        run: python -m compileall -q python-demo fastapi-demo django-demo
+        run: python -m compileall -q python-demo fastapi-demo django-demo flask-demo
