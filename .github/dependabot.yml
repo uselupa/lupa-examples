@@ -16,16 +16,6 @@ updates:
     ignore: # the demos stay on the Spring Boot line the Lupa starter is tested with
       - dependency-name: "org.springframework.boot:*"
         update-types: ["version-update:semver-major"]
-  - package-ecosystem: "pip"
-    directory: "/django-demo"
-    schedule:
-      interval: "weekly"
-    labels: ["dependencies"]
-  - package-ecosystem: "pip"
-    directory: "/fastapi-demo"
-    schedule:
-      interval: "weekly"
-    labels: ["dependencies"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
